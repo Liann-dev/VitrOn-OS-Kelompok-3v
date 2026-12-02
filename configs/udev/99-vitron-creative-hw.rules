@@ -1,0 +1,15 @@
+# ==============================================================================
+# VitrOn OS - Aturan udev Hardware Multimedia & Kreatif (Sub-Role 1C)
+# Tujuan: /etc/udev/rules.d/99-vitron-creative-hw.rules
+# ==============================================================================
+
+# Akses real-time timer (/dev/rtc0 & /dev/hpet) untuk grup audio (PipeWire/JACK)
+KERNEL=="rtc0", GROUP="audio", MODE="0660"
+KERNEL=="hpet", GROUP="audio", MODE="0660"
+
+# Akses raw MIDI & USB Audio Interface plug-and-play untuk grup audio
+SUBSYSTEM=="sound", GROUP="audio", MODE="0660"
+
+# Catatan Sub-Role 1C (Arfa):
+# Tambahkan aturan vendor/product ID spesifik untuk Pen Tablet (Wacom/Huion/XP-Pen)
+# atau OpenTabletDriver udev rules di bawah baris ini sesuai hasil pengujian.

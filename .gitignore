@@ -1,5 +1,20 @@
+# ISO & Remastering Build Artifacts (Jangan di-push ke GitHub!)
 *.iso
 *.squashfs
 *.img
 *.tar.gz
+*.tar.xz
+*.zip
 cubic-project/
+vitron-build/
+build/
+work/
+out/
+
+# OS & Editor Temporary Files
+*.log
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
