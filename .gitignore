@@ -1,0 +1,5 @@
+*.iso
+*.squashfs
+*.img
+*.tar.gz
+cubic-project/
