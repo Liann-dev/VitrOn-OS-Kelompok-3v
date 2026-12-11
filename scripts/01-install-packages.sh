@@ -56,4 +56,10 @@ if [ -f /tmp/cdrom.sources.bak ]; then
     mv /tmp/cdrom.sources.bak /etc/apt/sources.list.d/cdrom.sources
 fi
 
+echo "[VitrOn] Menerapkan konfigurasi limits dan sysctl..."
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+mkdir -p /etc/security/limits.d /etc/sysctl.d
+cp -f "$REPO_DIR"/configs/limits/95-vitron-audio.conf /etc/security/limits.d/
+cp -f "$REPO_DIR"/configs/sysctl/99-vitron-multimedia.conf /etc/sysctl.d/
+
 echo "[VitrOn] Instalasi paket selesai."
