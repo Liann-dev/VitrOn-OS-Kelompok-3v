@@ -1,0 +1,15 @@
+<!DOCTYPE gui SYSTEM 'kpartgui.dtd'>
+<gui name="dolphin" version="41">
+ <ToolBar alreadyVisited="1" name="mainToolBar" noMerge="1">
+  <text context="@title:menu">Main Toolbar</text>
+  <Action name="go_back"/>
+  <Action name="go_forward"/>
+  <Action name="go_up"/>
+  <Spacer name="spacer_0"/>
+  <Action name="url_navigators"/>
+  <Spacer name="spacer_1"/>
+  <Action name="edit_find"/>
+  <Action name="file_new_tab"/>
+  <Action name="hamburger_menu"/>
+ </ToolBar>
+</gui>

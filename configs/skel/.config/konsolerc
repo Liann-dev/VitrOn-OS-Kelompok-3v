@@ -1,0 +1,33 @@
+[Desktop Entry]
+DefaultProfile=VitrOn.profile
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+RememberWindowSize=true
+ShowMenuBarByDefault=false
+ShowWindowTitleOnTitleBar=true
+
+[MainWindow]
+1440x900 screen: Height=598
+1440x900 screen: Width=924
+1440x900 screen: XPosition=258
+1440x900 screen: YPosition=145
+MenuBar=Disabled
+RestorePositionForNextInstance=false
+State=AAAA/wAAAAD9AAAAAQAAAAAAAAAAAAAAAPwCAAAAAvsAAAAiAFEAdQBpAGMAawBDAG8AbQBtAGEAbgBkAHMARABvAGMAawAAAAAA/////wAAAUUA////+wAAABwAUwBTAEgATQBhAG4AYQBnAGUAcgBEAG8AYwBrAAAAAAD/////AAAA4QD///8AAAOcAAACLAAAAAQAAAAEAAAACAAAAAj8AAAAAQAAAAIAAAACAAAAFgBtAGEAaQBuAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAAAAAAAAAABwAcwBlAHMAcwBpAG8AbgBUAG8AbwBsAGIAYQByAQAAAPH/////AAAAAAAAAAA=
+ToolBarsMovable=Disabled
+Virtual-1=Virtual-1
+
+[MainWindow][Toolbar mainToolBar]
+hidden=true
+
+[MainWindow][Toolbar sessionToolbar]
+hidden=true
+
+[TabBar]
+TabBarVisibility=ShowTabBarWhenNeeded
+
+[UiSettings]
+ColorScheme=

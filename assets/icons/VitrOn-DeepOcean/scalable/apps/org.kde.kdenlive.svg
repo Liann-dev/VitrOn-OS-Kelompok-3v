@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C4A8A"/>
+      <stop offset="100%" stop-color="#031430"/>
+    </linearGradient>
+    <linearGradient id="g-fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6FCFF"/>
+      <stop offset="55%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0077E6"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1D4E89" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g-bg)" stroke="url(#g-rim)" stroke-width="1.8"/>
+  <rect x="4" y="4" width="56" height="26" rx="13" fill="url(#g-sheen)"/>
+  
+          <rect x="14" y="19" width="36" height="26" rx="5" fill="#04193A" stroke="#7CF5FF" stroke-width="1.8"/>
+          <polygon points="27,25 41,32 27,39" fill="url(#g-fg)"/>
+          <line x1="22" y1="15" x2="22" y2="49" stroke="#00D4FF" stroke-width="2" stroke-linecap="round"/>
+        
+</svg>

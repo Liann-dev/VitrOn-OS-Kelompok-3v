@@ -1,0 +1,20 @@
+[Icon Theme]
+Name=VitrOn-DeepOcean
+Comment=VitrOn OS Custom Deep Ocean Liquid-Glass Icon Theme
+Inherits=breeze-dark,hicolor
+Example=system-file-manager
+Directories=scalable/apps,scalable/places
+
+[scalable/apps]
+Size=64
+MinSize=16
+MaxSize=256
+Context=Applications
+Type=Scalable
+
+[scalable/places]
+Size=64
+MinSize=16
+MaxSize=256
+Context=Places
+Type=Scalable

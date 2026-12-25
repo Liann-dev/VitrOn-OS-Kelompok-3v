@@ -1,0 +1,18 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "Naufal (VitrOn OS Kelompok 3 — Sub-Role 2A)"
+            }
+        ],
+        "Category": "Global Themes (Plasma)",
+        "Description": "Seamless Deep Ocean Post-Login Splash Screen for VitrOn OS 24.04 LTS (Zero KDE Logo)",
+        "Id": "org.vitron.deepocean",
+        "License": "GPLv3",
+        "Name": "VitrOn Deep Ocean",
+        "Version": "1.0",
+        "Website": "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v"
+    }
+}

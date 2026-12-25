@@ -1,0 +1,41 @@
+# VitrOn OS 24.04 LTS — GRUB2 Bootloader Theme (Sub-Role 2A)
+# Target direktori di sistem ISO: /boot/grub/themes/vitron/
+
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#01091E"
+terminal-font: "Unifont Regular 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
+# Daftar Menu Boot Utama (terpusat di dalam kartu Frosted Abyssal Glass)
++ boot_menu {
+  left = 22%
+  top = 31%
+  width = 56%
+  height = 37%
+  item_color = "#CBD5E1"
+  selected_item_color = "#7CF5FF"
+  item_height = 42
+  item_padding = 14
+  item_spacing = 10
+  icon_width = 0
+  icon_height = 0
+  scrollbar = true
+  scrollbar_width = 6
+  scrollbar_thumb = "#0098EE"
+}
+
+# Hitung Mundur Boot Otomatis (di bawah kartu, di atas Keycap Dock)
++ label {
+  left = 0
+  top = 74%
+  width = 100%
+  align = "center"
+  id = "__timeout__"
+  text = "Auto-booting VitrOn OS in %d s..."
+  color = "#94B3D8"
+}

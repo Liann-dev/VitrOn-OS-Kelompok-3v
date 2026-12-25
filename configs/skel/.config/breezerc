@@ -1,0 +1,9 @@
+[Common]
+OutlineIntensity=OutlineLow
+ShadowColor=1,8,24
+ShadowSize=ShadowLarge
+ShadowStrength=55
+
+[Windeco]
+DrawBackgroundGradient=false
+TitleAlignment=AlignCenter

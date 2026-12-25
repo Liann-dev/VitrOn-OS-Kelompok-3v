@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>VitrOn OS Logo — Arch-Notch Octo-V (Editable Layered SVG)</title>
+  <defs>
+    <!-- Single clean editable vector outline (edit vertex/ketajaman/notch di sini!) -->
+    <clipPath id="vitron-v-outline">
+      <path id="V-Outline-Shape" d="M 7 18 L 37 18 Q 43 18, 45 31 C 41 39, 41 51, 47 58 L 42 65 C 46 70, 51 69, 54 65 L 60 80 L 66 65 C 69 69, 74 70, 78 65 L 73 58 C 79 51, 79 39, 75 31 Q 77 18, 83 18 L 113 18 Q 102.08 37.76, 88.73 62.39 L 79 66.2 L 84.03 71.06 Q 73.7 90.16, 62 112 L 58 112 Q 41.2 80.64, 27.22 54.92 L 34.5 49.2 L 21.36 44.16 Q 13.72 30.16, 7 18 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Layer 1: Ocean Crystal Facets (klik tiap polygon di Figma untuk ganti warna!) -->
+  <g id="Ocean-Crystal-Facets" clip-path="url(#vitron-v-outline)">
+    <polygon id="Facet-TopLeft-Highlight" points="0,0 42,0 30,48" fill="#67E8F9" stroke="#67E8F9" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-TopLeft-Outer" points="0,0 30,48 0,44" fill="#22D3EE" stroke="#22D3EE" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-TopLeft-Inner" points="42,0 60,40 30,48" fill="#38BDF8" stroke="#38BDF8" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-TopRight-Inner" points="78,0 90,48 60,40" fill="#0EA5E9" stroke="#0EA5E9" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-TopRight-Highlight" points="78,0 120,0 90,48" fill="#22D3EE" stroke="#22D3EE" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-TopRight-Outer" points="120,0 120,44 90,48" fill="#0284C7" stroke="#0284C7" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidLeft-Outer" points="0,44 30,48 40,80" fill="#0EA5E9" stroke="#0EA5E9" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidLeft-Edge" points="0,44 40,80 0,82" fill="#0284C7" stroke="#0284C7" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidLeft-Core" points="30,48 60,40 60,76" fill="#0284C7" stroke="#0284C7" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidLeft-Deep" points="30,48 60,76 40,80" fill="#0369A1" stroke="#0369A1" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidRight-Core" points="60,40 90,48 60,76" fill="#0284C7" stroke="#0284C7" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidRight-Deep" points="90,48 80,80 60,76" fill="#0369A1" stroke="#0369A1" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidRight-Outer" points="90,48 120,44 80,80" fill="#0EA5E9" stroke="#0EA5E9" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-MidRight-Edge" points="120,44 120,82 80,80" fill="#0369A1" stroke="#0369A1" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-BottomLeft-Wing" points="0,82 40,80 0,120" fill="#075985" stroke="#075985" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-BottomLeft-Outer" points="40,80 60,120 0,120" fill="#0369A1" stroke="#0369A1" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-BottomLeft-Apex" points="40,80 60,76 60,120" fill="#075985" stroke="#075985" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-BottomRight-Apex" points="60,76 80,80 60,120" fill="#0C4A6E" stroke="#0C4A6E" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-BottomRight-Outer" points="80,80 120,120 60,120" fill="#075985" stroke="#075985" stroke-width="0.6" stroke-linejoin="round"/>
+    <polygon id="Facet-BottomRight-Wing" points="80,80 120,82 120,120" fill="#0C4A6E" stroke="#0C4A6E" stroke-width="0.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Layer 2: Octopus Eyes (Prism Variant 1 — Fierce Crescent) -->
+  <g id="Octopus-Eyes">
+    <path id="Eye-Left" d="M 45.8,46.0 Q 51.4,50.8 56.4,47.8 C 56.0,53.8 46.2,53.2 45.8,46.0 Z" fill="#38BDF8"/>
+    <path id="Eye-Right" d="M 74.2,46.0 Q 68.6,50.8 63.6,47.8 C 64.0,53.8 73.8,53.2 74.2,46.0 Z" fill="#38BDF8"/>
+  </g>
+</svg>
