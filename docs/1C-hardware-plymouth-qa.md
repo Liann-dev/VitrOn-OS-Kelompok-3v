@@ -1,7 +1,7 @@
 # Sub-Role 1C — Hardware/Driver, Boot Logo (Plymouth) & QA Blackbox Lead (Arfa)
 
 ## 1. Dukungan Hardware, Driver & Welcome Screen
-- Aturan `udev` (`configs/udev/99-vitron-creative-hw.rules`) untuk pen tablet & USB audio/MIDI
+- Aturan `udev` (`configs/udev/70-vitron-creative-hw.rules`) untuk pen tablet & USB audio/MIDI
 - Animasi Boot Logo Plymouth (`assets/plymouth/vitron/`)
 - Aplikasi ringan *Welcome Screen* VitrOn OS saat *first boot*
 
