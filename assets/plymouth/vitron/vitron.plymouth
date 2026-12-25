@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=VitrOn OS
+Description=VitrOn OS Multimedia Boot Splash with animated logo blink, progress bar, and dual-wave background reveal
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/vitron
+ScriptFile=/usr/share/plymouth/themes/vitron/vitron.script

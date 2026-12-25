@@ -1,0 +1,274 @@
+# ============================================================
+# VitronOS Plymouth Boot Splash Script (Reference-Matched 12s)
+# Author : Arfa (Divisi Pengembang 1C - Boot Experience)
+# Style  : Pure minimal icon-only layout on midnight navy (#000820),
+#          razor-thin loading bar aligned under the V wings.
+# Flow   :
+#   - During boot loading: mascot eyes CLOSED, gentle float wobble.
+#   - After progress bar hits 100% (or quit signal arrives):
+#       * Bar fades out, logo settles almost still and glides gently to center.
+#       * Mascot eyes OPEN and blink naturally several times.
+#       * Upper blue wave creeps LEFT  -> RIGHT (bg_wave_top.png).
+#       * Lower blue wave creeps RIGHT -> LEFT  (bg_wave_bot.png).
+# ============================================================
+
+# Deep midnight navy (#000820) matching reference video & blending into wallpaper
+Window.SetBackgroundTopColor(0.0, 0.0314, 0.1255);
+Window.SetBackgroundBottomColor(0.0, 0.0314, 0.1255);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+cx = screen_w / 2;
+cy = screen_h / 2;
+
+ui_scale = screen_h / 1080.0;
+if (ui_scale < 0.55) ui_scale = 0.55;
+if (ui_scale > 1.80) ui_scale = 1.80;
+
+# --- Dual-directional Blue Wave Wallpaper Slices ---
+top_h = Math.Int(screen_h * (560.0 / 1080.0));
+bot_y = Math.Int(screen_h * (420.0 / 1080.0));
+bot_h = screen_h - bot_y;
+
+bg_top_raw = Image("bg_wave_top.png").Scale(screen_w, top_h);
+bg_bot_raw = Image("bg_wave_bot.png").Scale(screen_w, bot_h);
+
+edge_w = Math.Int(260 * ui_scale);
+wipe_top_edge_img = Image("wipe_top_edge.png").Scale(edge_w, top_h);
+wipe_bot_edge_img = Image("wipe_bot_edge.png").Scale(edge_w, bot_h);
+
+bg_top_sprite = Sprite();
+bg_top_sprite.SetPosition(0, 0, -100);
+bg_top_sprite.SetOpacity(0.0);
+
+bg_bot_sprite = Sprite();
+bg_bot_sprite.SetPosition(0, bot_y, -99);
+bg_bot_sprite.SetOpacity(0.0);
+
+edge_top_sprite = Sprite(wipe_top_edge_img);
+edge_top_sprite.SetPosition(-edge_w, 0, -90);
+edge_top_sprite.SetOpacity(0.0);
+
+edge_bot_sprite = Sprite(wipe_bot_edge_img);
+edge_bot_sprite.SetPosition(screen_w, bot_y, -89);
+edge_bot_sprite.SetOpacity(0.0);
+
+# Wide, whisper-soft reference-matched blue aura
+halo_size = Math.Int(760 * ui_scale);
+halo_img = Image("glow_halo.png").Scale(halo_size, halo_size);
+halo_sprite = Sprite(halo_img);
+halo_sprite.SetOpacity(0.0);
+
+# Borderless mascot logo (pure icon, no text wordmark)
+logo_size = Math.Int(310 * ui_scale);
+logo_open_img  = Image("logo_open.png").Scale(logo_size, logo_size);
+logo_blink_img = Image("logo_blink.png").Scale(logo_size, logo_size);
+logo_sprite = Sprite(logo_blink_img);
+logo_sprite.SetOpacity(0.0);
+
+logo_base_x = cx - (logo_size / 2);
+logo_boot_y = cy - (logo_size * 0.62);
+logo_done_y = cy - (logo_size * 0.52);
+
+# Razor-thin progress bar aligned cleanly to the V wing width
+bar_w = Math.Int(290 * ui_scale);
+bar_h = Math.Int(6 * ui_scale);
+if (bar_h < 4) bar_h = 4;
+
+bar_bg_img   = Image("bar_bg.png").Scale(bar_w, bar_h);
+bar_fill_raw = Image("bar_fill.png").Scale(bar_w, bar_h);
+
+bar_x = cx - (bar_w / 2);
+bar_y = logo_boot_y + logo_size + Math.Int(54 * ui_scale);
+
+bar_bg_sprite = Sprite(bar_bg_img);
+bar_bg_sprite.SetPosition(bar_x, bar_y, 10);
+bar_bg_sprite.SetOpacity(0.0);
+
+bar_fill_sprite = Sprite();
+bar_fill_sprite.SetPosition(bar_x, bar_y, 12);
+bar_fill_sprite.SetOpacity(0.0);
+
+# --- Animation State (~50Hz refresh) ---
+tick = 0;
+target_progress = 0.0;
+smooth_progress = 0.0;
+boot_done = 0;
+done_tick = 0;
+quitting = 0;
+
+fun clamp(v, lo, hi) {
+    if (v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+}
+
+fun smoothstep(t) {
+    t = clamp(t, 0.0, 1.0);
+    return t * t * (3.0 - 2.0 * t);
+}
+
+fun refresh_callback() {
+    tick = tick + 1;
+
+    # Fast intro so even 3-4s SSD boots show the logo & loading bar cleanly
+    intro = smoothstep(tick / 18.0);
+    bar_intro = smoothstep((tick - 8) / 14.0);
+
+    if (quitting == 1) {
+        target_progress = 1.0;
+    }
+
+    # Responsive bar catch-up so fast boots fill the bar quickly before finale
+    chase_rate = 0.28;
+    if (quitting == 1) {
+        chase_rate = 0.45;
+    }
+    smooth_progress = smooth_progress + (target_progress - smooth_progress) * chase_rate;
+    if (smooth_progress > 0.992 && target_progress >= 0.99) {
+        smooth_progress = 1.0;
+    }
+
+    if (boot_done == 0 && smooth_progress >= 0.985) {
+        boot_done = 1;
+        done_tick = 0;
+    }
+
+    # Wobble: gentle floating during boot, settles nearly still once bar completes
+    if (boot_done == 0) {
+        wob_amp = 3.5 * ui_scale;
+        wob_freq = 0.044;
+        settle = 0.0;
+    } else {
+        done_tick = done_tick + 1;
+        settle = smoothstep(done_tick / 55.0);
+        wob_amp = (3.5 * (1.0 - settle) + 0.4 * settle) * ui_scale;
+        wob_freq = 0.044 * (1.0 - settle) + 0.025 * settle;
+    }
+
+    bob = Math.Sin(tick * wob_freq) * wob_amp;
+    intro_lift = (1.0 - intro) * (7.0 * ui_scale);
+    cur_y = logo_boot_y * (1.0 - settle) + logo_done_y * settle + bob + intro_lift;
+
+    logo_sprite.SetPosition(logo_base_x, cur_y, 10);
+    halo_sprite.SetPosition(cx - (halo_size / 2), cur_y + (logo_size - halo_size) / 2, 0);
+
+    # Breathing aura: muncul -> redup -> muncul -> redup (~2.7s period @ 50Hz)
+    aura_wave = 0.5 + 0.5 * Math.Sin(tick * 0.046 - 1.5708);
+    if (boot_done == 0) {
+        logo_sprite.SetImage(logo_blink_img);
+        halo_sprite.SetOpacity(intro * (0.18 + 0.68 * aura_wave));
+        bar_bg_sprite.SetOpacity(bar_intro);
+        bar_fill_sprite.SetOpacity(bar_intro);
+    } else {
+        # Eyes open after bar completes, then blink naturally several times
+        if (done_tick < 15) {
+            logo_sprite.SetImage(logo_blink_img);
+        } else {
+            if ((done_tick >= 72 && done_tick <= 82) ||
+                (done_tick >= 140 && done_tick <= 150) ||
+                (done_tick >= 160 && done_tick <= 169) ||
+                (done_tick >= 240 && done_tick <= 250) ||
+                (done_tick > 265 && (done_tick % 165 >= 110 && done_tick % 165 <= 120))) {
+                logo_sprite.SetImage(logo_blink_img);
+            } else {
+                logo_sprite.SetImage(logo_open_img);
+            }
+        }
+
+        # Dual-directional wave reveal: top L->R, bottom R->L
+        reveal_top = smoothstep((done_tick - 10) / 142.0);
+        reveal_bot = smoothstep((done_tick - 26) / 142.0);
+
+        top_w = Math.Int(screen_w * reveal_top);
+        if (top_w > 2) {
+            bg_top_sprite.SetImage(bg_top_raw.Crop(0, 0, top_w, top_h));
+            bg_top_sprite.SetPosition(0, 0, -100);
+            bg_top_sprite.SetOpacity(1.0);
+            if (reveal_top < 1.0) {
+                edge_top_sprite.SetPosition(top_w - edge_w, 0, -90);
+                edge_top_sprite.SetOpacity(1.0);
+            } else {
+                edge_top_sprite.SetOpacity(0.0);
+            }
+        }
+
+        bot_w = Math.Int(screen_w * reveal_bot);
+        if (bot_w > 2) {
+            bx = screen_w - bot_w;
+            bg_bot_sprite.SetImage(bg_bot_raw.Crop(bx, 0, bot_w, bot_h));
+            bg_bot_sprite.SetPosition(bx, bot_y, -99);
+            bg_bot_sprite.SetOpacity(1.0);
+            if (reveal_bot < 1.0) {
+                edge_bot_sprite.SetPosition(bx, bot_y, -89);
+                edge_bot_sprite.SetOpacity(1.0);
+            } else {
+                edge_bot_sprite.SetOpacity(0.0);
+            }
+        }
+
+        wake_glow = smoothstep((done_tick - 15) / 30.0);
+        halo_sprite.SetOpacity(clamp(0.18 + 0.68 * aura_wave + 0.12 * wake_glow, 0.0, 1.0));
+
+        bar_fade = 1.0 - smoothstep((done_tick - 10) / 42.0);
+        bar_bg_sprite.SetOpacity(bar_fade);
+        bar_fill_sprite.SetOpacity(bar_fade);
+    }
+
+    logo_sprite.SetOpacity(intro);
+
+    fill_w = Math.Int(bar_w * smooth_progress);
+    if (fill_w > 2) {
+        bar_fill_sprite.SetImage(bar_fill_raw.Crop(0, 0, fill_w, bar_h));
+    }
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun progress_callback(duration, progress) {
+    if (progress > target_progress) {
+        target_progress = clamp(progress, 0.0, 1.0);
+    }
+}
+Plymouth.SetBootProgressFunction(progress_callback);
+
+fun quit_callback() {
+    quitting = 1;
+    target_progress = 1.0;
+}
+Plymouth.SetQuitFunction(quit_callback);
+
+msg_sprite = Sprite();
+msg_sprite.SetOpacity(0.85);
+
+fun message_callback(text) {
+    msg_img = Image.Text(text, 0.72, 0.86, 0.96, 1.0, "Sans 11");
+    msg_sprite.SetImage(msg_img);
+    msg_sprite.SetPosition(cx - (msg_img.GetWidth() / 2), bar_y + bar_h + Math.Int(20 * ui_scale), 15);
+}
+Plymouth.SetMessageFunction(message_callback);
+
+fun password_callback(prompt, bullets) {
+    p_img = Image.Text(prompt, 0.88, 0.95, 1.0, 1.0, "Sans 12");
+    msg_sprite.SetImage(p_img);
+    msg_sprite.SetPosition(cx - (p_img.GetWidth() / 2), bar_y + bar_h + Math.Int(20 * ui_scale), 15);
+
+    bullet_str = "";
+    for (i = 0; i < bullets; i++) {
+        bullet_str = bullet_str + "*";
+    }
+    b_img = Image.Text(bullet_str, 0.20, 0.83, 0.95, 1.0, "Sans 16");
+    if (!global.pw_sprite) {
+        global.pw_sprite = Sprite();
+    }
+    global.pw_sprite.SetImage(b_img);
+    global.pw_sprite.SetPosition(cx - (b_img.GetWidth() / 2), bar_y + bar_h + Math.Int(48 * ui_scale), 15);
+}
+Plymouth.SetDisplayPasswordFunction(password_callback);
+
+fun display_normal_callback() {
+    if (global.pw_sprite) {
+        global.pw_sprite.SetOpacity(0.0);
+    }
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
