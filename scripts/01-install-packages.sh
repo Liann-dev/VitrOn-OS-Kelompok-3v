@@ -56,7 +56,7 @@ apt-get install -y artcraft-launcher pdfcraft
 
 echo "[VitrOn 5/6] Memasang Codec, Akselerasi Hardware (VA-API), & Utilitas..."
 echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections
-apt-get install -y ubuntu-restricted-extras mesa-va-drivers vainfo vdpauinfo flatpak plasma-discover-backend-flatpak fastfetch htop git
+apt-get install -y ubuntu-restricted-extras mesa-va-drivers vainfo vdpauinfo flatpak plasma-discover-backend-flatpak fastfetch btop git
 
 echo "[VitrOn 6/6] Mengaktifkan Flathub & memasang Zen Browser..."
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
