@@ -17,7 +17,8 @@ PRETTY_NAME="VitrOn OS 26.04 LTS"
 NAME="VitrOn OS"
 VERSION_ID="26.04"
 VERSION="26.04 LTS (Deep Ocean)"
-VERSION_CODENAME=noble
+VERSION_CODENAME=resolute
+UBUNTU_CODENAME=resolute
 ID=vitron
 ID_LIKE=ubuntu
 HOME_URL="https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v"
@@ -28,7 +29,7 @@ EOF
 cat << 'EOF' > /etc/lsb-release
 DISTRIB_ID=VitrOnOS
 DISTRIB_RELEASE=26.04
-DISTRIB_CODENAME=noble
+DISTRIB_CODENAME=resolute
 DISTRIB_DESCRIPTION="VitrOn OS 26.04 LTS"
 EOF
 
@@ -40,11 +41,11 @@ cp -v "${REPO_DIR}"/configs/limits/*.conf /etc/security/limits.d/ 2>/dev/null ||
 cp -v "${REPO_DIR}"/configs/udev/*.rules /etc/udev/rules.d/ 2>/dev/null || true
 
 # 3. Paket pendukung UI (Launchpad, Kvantum, Zero-Black-Flash Xsetup, Font, Ikon)
-echo "[VitrOn 3/10] Memasang paket pendukung UI (feh, Kvantum, Launchpad, Inter, Papirus)..."
+echo "[VitrOn 3/10] Memasang paket pendukung UI (feh, Kvantum, Launchpad, Inter)..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get install -y --no-install-recommends \
   feh x11-xserver-utils plasma-widgets-addons qt5-style-kvantum qt-style-kvantum-themes \
-  papirus-icon-theme fonts-inter plymouth plymouth-themes git
+  fonts-inter plymouth plymouth-themes git
 
 # 4. Wallpaper, Ikon VitrOn, & Utilitas Sistem (vitron-fetch & vitron-ctl)
 echo "[VitrOn 4/10] Menyalin wallpaper, ikon VitrOn, & utilitas sistem..."

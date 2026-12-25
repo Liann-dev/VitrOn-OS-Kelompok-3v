@@ -5,6 +5,12 @@ import calamares.slideshow 1.0
 Presentation {
     id: presentation
 
+    Rectangle {
+        anchors.fill: parent
+        color: "#031026"
+        z: -1
+    }
+
     function nextSlide() {
         presentation.goToNextSlide();
     }
@@ -18,54 +24,50 @@ Presentation {
     }
 
     Slide {
-        Rectangle {
+        x: 0; y: 0
+        width: presentation.width
+        height: presentation.height
+        Image {
             anchors.fill: parent
-            color: "#01091E"
-            Image {
-                anchors.fill: parent
-                source: "slides/slide-1.png"
-                fillMode: Image.PreserveAspectCrop
-                smooth: true
-            }
+            source: "slides/slide-1.png"
+            fillMode: Image.PreserveAspectFit
+            smooth: true
         }
     }
 
     Slide {
-        Rectangle {
+        x: 0; y: 0
+        width: presentation.width
+        height: presentation.height
+        Image {
             anchors.fill: parent
-            color: "#01091E"
-            Image {
-                anchors.fill: parent
-                source: "slides/slide-2.png"
-                fillMode: Image.PreserveAspectCrop
-                smooth: true
-            }
+            source: "slides/slide-2.png"
+            fillMode: Image.PreserveAspectFit
+            smooth: true
         }
     }
 
     Slide {
-        Rectangle {
+        x: 0; y: 0
+        width: presentation.width
+        height: presentation.height
+        Image {
             anchors.fill: parent
-            color: "#01091E"
-            Image {
-                anchors.fill: parent
-                source: "slides/slide-3.png"
-                fillMode: Image.PreserveAspectCrop
-                smooth: true
-            }
+            source: "slides/slide-3.png"
+            fillMode: Image.PreserveAspectFit
+            smooth: true
         }
     }
 
     Slide {
-        Rectangle {
+        x: 0; y: 0
+        width: presentation.width
+        height: presentation.height
+        Image {
             anchors.fill: parent
-            color: "#01091E"
-            Image {
-                anchors.fill: parent
-                source: "slides/slide-4.png"
-                fillMode: Image.PreserveAspectCrop
-                smooth: true
-            }
+            source: "slides/slide-4.png"
+            fillMode: Image.PreserveAspectFit
+            smooth: true
         }
     }
 }

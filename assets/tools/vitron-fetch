@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# VitrOn OS 24.04 LTS — Exact Pixel-Traced TrueColor ASCII VitrOn Logo Fetch
+# VitrOn OS 26.04 LTS — Exact Pixel-Traced TrueColor ASCII VitrOn Logo Fetch
 C1=$'\033[38;2;124;245;255m'
 C2=$'\033[38;2;0;212;255m'
 CW=$'\033[1;37m'
 CR=$'\033[0m'
 
 HOST_STR="$(whoami)@$(hostname)"
-OS_NAME="VitrOn OS 24.04 LTS"
+OS_NAME="VitrOn OS 26.04 LTS"
 KERNEL="$(uname -r)"
 UPTIME_STR="$(uptime -p 2>/dev/null | sed 's/^up //' || uptime | awk -F'up ' '{print $2}' | cut -d, -f1)"
 MEM_STR="$(free -h 2>/dev/null | awk '/Mem:/ {print $3 " / " $2}' || echo N/A)"

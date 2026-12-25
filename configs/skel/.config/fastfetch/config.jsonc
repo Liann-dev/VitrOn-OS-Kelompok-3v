@@ -8,5 +8,39 @@
             "left": 2,
             "right": 3
         }
-    }
+    },
+    "display": {
+        "separator": "  ",
+        "color": {
+            "keys": "38;2;56;189;248",
+            "title": "38;2;125;211;252"
+        }
+    },
+    "modules": [
+        "title",
+        "separator",
+        "os",
+        "host",
+        "kernel",
+        "uptime",
+        "packages",
+        "shell",
+        "display",
+        "de",
+        "wm",
+        "wmtheme",
+        "theme",
+        "icons",
+        "font",
+        "terminal",
+        "cpu",
+        "gpu",
+        "memory",
+        "disk",
+        "localip",
+        "battery",
+        "locale",
+        "break",
+        "colors"
+    ]
 }

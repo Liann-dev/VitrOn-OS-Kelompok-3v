@@ -67,11 +67,12 @@ plugin=org.kde.plasma.digitalclock
 PreloadWeight=42
 
 [Containments][380][Applets][384][Configuration][Appearance]
-customDateFormat=ddd d MMM
+customDateFormat=M/d/yy
 dateDisplayFormat=BesideTime
 dateFormat=custom
 showDate=true
 use24hFormat=2
+autoFontAndSize=true
 
 [Containments][380][Applets][385]
 immutability=1
@@ -231,17 +232,6 @@ PreloadWeight=92
 favoritesPortedToKAstats=true
 icon=/usr/share/icons/vitron/vitron-logo.png
 
-[Containments][398][Applets][400]
-immutability=1
-plugin=org.kde.plasma.kickerdash
-
-[Containments][398][Applets][400][Configuration]
-PreloadWeight=92
-
-[Containments][398][Applets][400][Configuration][General]
-favoritesPortedToKAstats=true
-icon=/usr/share/icons/vitron/vitron-launchpad.svg
-
 [Containments][398][Applets][401]
 immutability=1
 plugin=org.kde.plasma.icontasks
@@ -252,14 +242,7 @@ PreloadWeight=42
 [Containments][398][Applets][401][Configuration][General]
 iconSpacing=2
 indicateAudioStreams=true
-launchers=applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop
-
-[Containments][398][Applets][402]
-immutability=1
-plugin=org.kde.plasma.marginsseparator
-
-[Containments][398][Applets][402][Configuration]
-PreloadWeight=42
+launchers=applications:org.kde.dolphin.desktop,applications:org.kde.konsole.desktop,applications:org.kde.plasma-systemmonitor.desktop
 
 [Containments][398][Applets][403]
 immutability=1
@@ -272,7 +255,7 @@ PreloadWeight=42
 PreloadWeight=42
 
 [Containments][398][General]
-AppletOrder=399;400;401;402;403
+AppletOrder=399;401;403
 
 [ScreenMapping]
 itemsOnDisabledScreens=

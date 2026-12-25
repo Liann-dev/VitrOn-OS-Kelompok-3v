@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "VitrOn OS Team"
+            }
+        ],
+        "Id": "VitrOn",
+        "License": "GPL-3.0-or-later",
+        "Name": "VitrOn Abyssal Dark"
+    }
+}
