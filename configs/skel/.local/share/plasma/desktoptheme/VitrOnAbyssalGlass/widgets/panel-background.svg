@@ -1,103 +1,142 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="140" viewBox="0 0 440 140">
-  <!-- VitrOn Abyssal Glass v2.2 -->
-  <!-- 1) Unprefixed (Bottom Floating Dock): True 28px Full-Pill Deep Ocean Liquid Glass Capsule -->
-  <!-- 2) north-* (Top Bar): 100% Crystal-Clear Invisible (0% fill, 0% outline, 0% blur/contrast bar!) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="140" viewBox="0 0 660 140">
+  <!-- VitrOn Abyssal Glass v2.3 -->
+  <!-- 1) Unprefixed + north-* (Default / Top Bar): 12px border (12+12=24px minThickness) so Panel 380 starts at 30px! -->
+  <!-- 2) south-* (Bottom Floating Dock, location=4): True 28px Full-Pill Deep Ocean Liquid Glass Capsule -->
 
-  <!-- BOTTOM FLOATING DOCK: 28px Full-Pill 9-Slice (x=10..98, y=10..98) -->
-  <g id="topleft">
-    <path d="M 10,38 C 10,22.536 22.536,10 38,10 L 38,38 Z" fill="#06193A" fill-opacity="0.74"/>
-    <path d="M 10,38 C 10,22.536 22.536,10 38,10 L 38,11 C 23.088,11 11,23.088 11,38 Z" fill="#A6ECFF" fill-opacity="0.38"/>
+  <!-- DEFAULT UNPREFIXED: 12px transparent (x=10..66, y=10..66) — prevents Plasma 6 PanelView 56px startup clamp -->
+  <rect id="topleft" x="10" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="top" x="22" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="topright" x="54" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="left" x="10" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="center" x="22" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="right" x="54" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="bottomleft" x="10" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="bottom" x="22" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="bottomright" x="54" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+
+  <!-- DEFAULT MASK: 1x1 pixel in corner so QRegion is non-empty (no murky grey bar) -->
+  <g id="mask-topleft">
+    <rect x="80" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <rect x="80" y="10" width="1" height="1" fill="#000000" fill-opacity="1"/>
   </g>
-  <g id="top">
-    <rect x="38" y="10" width="32" height="28" fill="#06193A" fill-opacity="0.74"/>
-    <rect x="38" y="10" width="32" height="1" fill="#A6ECFF" fill-opacity="0.38"/>
+  <rect id="mask-top" x="92" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-topright" x="124" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-left" x="80" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-center" x="92" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-right" x="124" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-bottomleft" x="80" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-bottom" x="92" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-bottomright" x="124" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+
+  <!-- BOTTOM FLOATING DOCK (south-*): 28px Full-Pill 9-Slice (x=150..238, y=10..98) -->
+  <g id="south-topleft">
+    <path d="M 150,38 C 150,22.536 162.536,10 178,10 L 178,38 Z" fill="#06193A" fill-opacity="0.74"/>
+    <path d="M 150,38 C 150,22.536 162.536,10 178,10 L 178,11 C 163.088,11 151,23.088 151,38 Z" fill="#A6ECFF" fill-opacity="0.38"/>
   </g>
-  <g id="topright">
-    <path d="M 70,10 C 85.464,10 98,22.536 98,38 L 70,38 Z" fill="#06193A" fill-opacity="0.74"/>
-    <path d="M 70,10 C 85.464,10 98,22.536 98,38 L 97,38 C 97,23.088 84.912,11 70,11 Z" fill="#A6ECFF" fill-opacity="0.38"/>
+  <g id="south-top">
+    <rect x="178" y="10" width="32" height="28" fill="#06193A" fill-opacity="0.74"/>
+    <rect x="178" y="10" width="32" height="1" fill="#A6ECFF" fill-opacity="0.38"/>
   </g>
-  <g id="left">
-    <rect x="10" y="38" width="28" height="32" fill="#06193A" fill-opacity="0.74"/>
-    <rect x="10" y="38" width="1" height="32" fill="#A6ECFF" fill-opacity="0.38"/>
+  <g id="south-topright">
+    <path d="M 210,10 C 225.464,10 238,22.536 238,38 L 210,38 Z" fill="#06193A" fill-opacity="0.74"/>
+    <path d="M 210,10 C 225.464,10 238,22.536 238,38 L 237,38 C 237,23.088 224.912,11 210,11 Z" fill="#A6ECFF" fill-opacity="0.38"/>
   </g>
-  <rect id="center" x="38" y="38" width="32" height="32" fill="#06193A" fill-opacity="0.74"/>
-  <g id="right">
-    <rect x="70" y="38" width="28" height="32" fill="#06193A" fill-opacity="0.74"/>
-    <rect x="97" y="38" width="1" height="32" fill="#A6ECFF" fill-opacity="0.38"/>
+  <g id="south-left">
+    <rect x="150" y="38" width="28" height="32" fill="#06193A" fill-opacity="0.74"/>
+    <rect x="150" y="38" width="1" height="32" fill="#A6ECFF" fill-opacity="0.38"/>
   </g>
-  <g id="bottomleft">
-    <path d="M 38,98 C 22.536,98 10,85.464 10,70 L 38,70 Z" fill="#06193A" fill-opacity="0.74"/>
-    <path d="M 38,98 C 22.536,98 10,85.464 10,70 L 11,70 C 11,84.912 23.088,97 38,97 Z" fill="#A6ECFF" fill-opacity="0.30"/>
+  <rect id="south-center" x="178" y="38" width="32" height="32" fill="#06193A" fill-opacity="0.74"/>
+  <g id="south-right">
+    <rect x="210" y="38" width="28" height="32" fill="#06193A" fill-opacity="0.74"/>
+    <rect x="237" y="38" width="1" height="32" fill="#A6ECFF" fill-opacity="0.38"/>
   </g>
-  <g id="bottom">
-    <rect x="38" y="70" width="32" height="28" fill="#06193A" fill-opacity="0.74"/>
-    <rect x="38" y="97" width="32" height="1" fill="#A6ECFF" fill-opacity="0.30"/>
+  <g id="south-bottomleft">
+    <path d="M 178,98 C 162.536,98 150,85.464 150,70 L 178,70 Z" fill="#06193A" fill-opacity="0.74"/>
+    <path d="M 178,98 C 162.536,98 150,85.464 150,70 L 151,70 C 151,84.912 163.088,97 178,97 Z" fill="#A6ECFF" fill-opacity="0.30"/>
   </g>
-  <g id="bottomright">
-    <path d="M 98,70 C 98,85.464 85.464,98 70,98 L 70,70 Z" fill="#06193A" fill-opacity="0.74"/>
-    <path d="M 98,70 C 98,85.464 85.464,98 70,98 L 70,97 C 84.912,97 97,84.912 97,70 Z" fill="#A6ECFF" fill-opacity="0.30"/>
+  <g id="south-bottom">
+    <rect x="178" y="70" width="32" height="28" fill="#06193A" fill-opacity="0.74"/>
+    <rect x="178" y="97" width="32" height="1" fill="#A6ECFF" fill-opacity="0.30"/>
+  </g>
+  <g id="south-bottomright">
+    <path d="M 238,70 C 238,85.464 225.464,98 210,98 L 210,70 Z" fill="#06193A" fill-opacity="0.74"/>
+    <path d="M 238,70 C 238,85.464 225.464,98 210,98 L 210,97 C 224.912,97 237,84.912 237,70 Z" fill="#A6ECFF" fill-opacity="0.30"/>
   </g>
 
-  <!-- BOTTOM DOCK MASK: Exact 28px Full-Pill Blur Mask (x=120..208, y=10..98) -->
-  <path id="mask-topleft" d="M 120,38 C 120,22.536 132.536,10 148,10 L 148,38 Z" fill="#000000"/>
-  <rect id="mask-top" x="148" y="10" width="32" height="28" fill="#000000"/>
-  <path id="mask-topright" d="M 180,10 C 195.464,10 208,22.536 208,38 L 180,38 Z" fill="#000000"/>
-  <rect id="mask-left" x="120" y="38" width="28" height="32" fill="#000000"/>
-  <rect id="mask-center" x="148" y="38" width="32" height="32" fill="#000000"/>
-  <rect id="mask-right" x="180" y="38" width="28" height="32" fill="#000000"/>
-  <path id="mask-bottomleft" d="M 148,98 C 132.536,98 120,85.464 120,70 L 148,70 Z" fill="#000000"/>
-  <rect id="mask-bottom" x="148" y="70" width="32" height="28" fill="#000000"/>
-  <path id="mask-bottomright" d="M 208,70 C 208,85.464 195.464,98 180,98 L 180,70 Z" fill="#000000"/>
+  <!-- BOTTOM DOCK MASK (both south-mask-* and mask-south-*): Exact 28px Full-Pill Blur Mask -->
+  <path id="south-mask-topleft" d="M 250,38 C 250,22.536 262.536,10 278,10 L 278,38 Z" fill="#000000"/>
+  <rect id="south-mask-top" x="278" y="10" width="32" height="28" fill="#000000"/>
+  <path id="south-mask-topright" d="M 310,10 C 325.464,10 338,22.536 338,38 L 310,38 Z" fill="#000000"/>
+  <rect id="south-mask-left" x="250" y="38" width="28" height="32" fill="#000000"/>
+  <rect id="south-mask-center" x="278" y="38" width="32" height="32" fill="#000000"/>
+  <rect id="south-mask-right" x="310" y="38" width="28" height="32" fill="#000000"/>
+  <path id="south-mask-bottomleft" d="M 278,98 C 262.536,98 250,85.464 250,70 L 278,70 Z" fill="#000000"/>
+  <rect id="south-mask-bottom" x="278" y="70" width="32" height="28" fill="#000000"/>
+  <path id="south-mask-bottomright" d="M 338,70 C 338,85.464 325.464,98 310,98 L 310,70 Z" fill="#000000"/>
 
-  <!-- TOP BAR (north-*): 100% Transparent Invisible Bar, ZERO outline (x=230..286, y=10..66) -->
-  <rect id="north-topleft" x="230" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-top" x="242" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-topright" x="274" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-left" x="230" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="north-center" x="242" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="north-right" x="274" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="north-bottomleft" x="230" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-bottom" x="242" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-bottomright" x="274" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <path id="mask-south-topleft" d="M 350,38 C 350,22.536 362.536,10 378,10 L 378,38 Z" fill="#000000"/>
+  <rect id="mask-south-top" x="378" y="10" width="32" height="28" fill="#000000"/>
+  <path id="mask-south-topright" d="M 410,10 C 425.464,10 438,22.536 438,38 L 410,38 Z" fill="#000000"/>
+  <rect id="mask-south-left" x="350" y="38" width="28" height="32" fill="#000000"/>
+  <rect id="mask-south-center" x="378" y="38" width="32" height="32" fill="#000000"/>
+  <rect id="mask-south-right" x="410" y="38" width="28" height="32" fill="#000000"/>
+  <path id="mask-south-bottomleft" d="M 378,98 C 362.536,98 350,85.464 350,70 L 378,70 Z" fill="#000000"/>
+  <rect id="mask-south-bottom" x="378" y="70" width="32" height="28" fill="#000000"/>
+  <path id="mask-south-bottomright" d="M 438,70 C 438,85.464 425.464,98 410,98 L 410,70 Z" fill="#000000"/>
+
+  <!-- TOP BAR (north-*): 100% Transparent Invisible Bar, ZERO outline (x=450..506, y=10..66) -->
+  <rect id="north-topleft" x="450" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-top" x="462" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-topright" x="494" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-left" x="450" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="north-center" x="462" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="north-right" x="494" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="north-bottomleft" x="450" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-bottom" x="462" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-bottomright" x="494" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
 
   <!-- TOP BAR MASK (both north-mask-* and mask-north-*): 1x1 pixel in corner so QRegion is non-empty -->
-  <!-- Prevents KWin Blur & ContrastEffect from painting a murky grey bar across the 1920x30 top strip! -->
   <g id="north-mask-topleft">
-    <rect x="300" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
-    <rect x="300" y="10" width="1" height="1" fill="#000000" fill-opacity="1"/>
+    <rect x="520" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <rect x="520" y="10" width="1" height="1" fill="#000000" fill-opacity="1"/>
   </g>
-  <rect id="north-mask-top" x="312" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-topright" x="344" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-left" x="300" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-center" x="312" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-right" x="344" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-bottomleft" x="300" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-bottom" x="312" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="north-mask-bottomright" x="344" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-top" x="532" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-topright" x="564" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-left" x="520" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-center" x="532" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-right" x="564" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-bottomleft" x="520" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-bottom" x="532" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="north-mask-bottomright" x="564" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
 
   <g id="mask-north-topleft">
-    <rect x="370" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
-    <rect x="370" y="10" width="1" height="1" fill="#000000" fill-opacity="1"/>
+    <rect x="590" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+    <rect x="590" y="10" width="1" height="1" fill="#000000" fill-opacity="1"/>
   </g>
-  <rect id="mask-north-top" x="382" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-topright" x="414" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-left" x="370" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-center" x="382" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-right" x="414" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-bottomleft" x="370" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-bottom" x="382" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
-  <rect id="mask-north-bottomright" x="414" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-top" x="602" y="10" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-topright" x="634" y="10" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-left" x="590" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-center" x="602" y="22" width="32" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-right" x="634" y="22" width="12" height="32" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-bottomleft" x="590" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-bottom" x="602" y="54" width="32" height="12" fill="#000000" fill-opacity="0"/>
+  <rect id="mask-north-bottomright" x="634" y="54" width="12" height="12" fill="#000000" fill-opacity="0"/>
 
-  <!-- Layout Margins: Bottom Dock & Top Bar -->
+  <!-- Layout Margins -->
   <rect id="hint-stretch-borders" x="10" y="114" width="4" height="4" fill="#4e9a06"/>
-  <rect id="hint-top-margin" x="24" y="114" width="4" height="5" fill="#4e9a06"/>
-  <rect id="hint-bottom-margin" x="34" y="114" width="4" height="5" fill="#4e9a06"/>
-  <rect id="hint-left-margin" x="44" y="114" width="14" height="4" fill="#4e9a06"/>
-  <rect id="hint-right-margin" x="64" y="114" width="14" height="4" fill="#4e9a06"/>
+  <rect id="hint-top-margin" x="24" y="114" width="4" height="2" fill="#4e9a06"/>
+  <rect id="hint-bottom-margin" x="34" y="114" width="4" height="2" fill="#4e9a06"/>
+  <rect id="hint-left-margin" x="44" y="114" width="10" height="4" fill="#4e9a06"/>
+  <rect id="hint-right-margin" x="60" y="114" width="10" height="4" fill="#4e9a06"/>
 
-  <rect id="north-hint-top-margin" x="230" y="114" width="4" height="2" fill="#4e9a06"/>
-  <rect id="north-hint-bottom-margin" x="240" y="114" width="4" height="2" fill="#4e9a06"/>
-  <rect id="north-hint-left-margin" x="250" y="114" width="10" height="4" fill="#4e9a06"/>
-  <rect id="north-hint-right-margin" x="266" y="114" width="10" height="4" fill="#4e9a06"/>
+  <rect id="south-hint-top-margin" x="150" y="114" width="4" height="5" fill="#4e9a06"/>
+  <rect id="south-hint-bottom-margin" x="160" y="114" width="4" height="5" fill="#4e9a06"/>
+  <rect id="south-hint-left-margin" x="170" y="114" width="14" height="4" fill="#4e9a06"/>
+  <rect id="south-hint-right-margin" x="190" y="114" width="14" height="4" fill="#4e9a06"/>
+
+  <rect id="north-hint-top-margin" x="450" y="114" width="4" height="2" fill="#4e9a06"/>
+  <rect id="north-hint-bottom-margin" x="460" y="114" width="4" height="2" fill="#4e9a06"/>
+  <rect id="north-hint-left-margin" x="470" y="114" width="10" height="4" fill="#4e9a06"/>
+  <rect id="north-hint-right-margin" x="486" y="114" width="10" height="4" fill="#4e9a06"/>
 </svg>
