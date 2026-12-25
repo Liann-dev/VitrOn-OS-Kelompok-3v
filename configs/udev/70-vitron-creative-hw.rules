@@ -1,0 +1,56 @@
+# ==============================================================================
+# VitrOn OS - Aturan udev Hardware Multimedia & Kreatif (Sub-Role 1C)
+# Tujuan: /etc/udev/rules.d/70-vitron-creative-hw.rules
+# Catatan: Awalan 70- wajib berada sebelum 73-seat-late.rules agar TAG+="uaccess"
+#          otomatis memberi izin ACL ke user desktop yang sedang login.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Timer Real-Time & Audio/MIDI Subsystem (PipeWire / JACK / ALSA)
+# ------------------------------------------------------------------------------
+# Akses timer (/dev/rtc0 & /dev/hpet) untuk aplikasi audio real-time
+KERNEL=="rtc0", GROUP="audio", MODE="0660", TAG+="uaccess"
+KERNEL=="hpet", GROUP="audio", MODE="0660", TAG+="uaccess"
+
+# Akses seluruh node sound (/dev/snd/*: PCM, control, hwdep, raw MIDI, seq, timer)
+SUBSYSTEM=="sound", GROUP="audio", MODE="0660", TAG+="uaccess"
+
+# ------------------------------------------------------------------------------
+# 2. USB Audio Interface & MIDI Controller (Plug-and-Play Universal)
+# ------------------------------------------------------------------------------
+# USB Class 01 (0101 = AudioControl, 0102 = AudioStreaming, 0103 = MIDIStreaming)
+# Beri akses ke user aktif & matikan USB autosuspend agar bebas pop/xrun/putus
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:010[123]??:*", GROUP="audio", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+
+# Beberapa MIDI controller / audio interface pakai hidraw untuk kontrol pad/LED/mixer
+ACTION=="add|change", SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", IMPORT{builtin}="usb_id", ENV{ID_USB_INTERFACES}=="*:010[123]??:*", GROUP="audio", MODE="0660", TAG+="uaccess"
+
+# ------------------------------------------------------------------------------
+# 3. Pen Tablet (Wacom, Huion, XP-Pen, Veikk, Gaomon, UC-Logic, Hanwang)
+# ------------------------------------------------------------------------------
+# Akses virtual input (/dev/uinput) untuk driver pen tablet user-space (mis. OpenTabletDriver)
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", GROUP="input", MODE="0660", TAG+="uaccess"
+
+# Wacom (056a)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="056a", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="056a", MODE="0660", TAG+="uaccess"
+
+# Huion / Gaomon / UC-Logic (256c)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="256c", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="256c", MODE="0660", TAG+="uaccess"
+
+# XP-Pen / Hanvon Ugee (28bd)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="28bd", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="28bd", MODE="0660", TAG+="uaccess"
+
+# Veikk (2feb)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2feb", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2feb", MODE="0660", TAG+="uaccess"
+
+# UC-Logic OEM / Parblo / Genius / model lama (5543)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="5543", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="5543", MODE="0660", TAG+="uaccess"
+
+# Hanwang / OEM digitizer (0b57)
+ACTION=="add|change", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0b57", MODE="0660", TAG+="uaccess", TEST=="power/control", ATTR{power/control}="on"
+ACTION=="add|change", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b57", MODE="0660", TAG+="uaccess"
