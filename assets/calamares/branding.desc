@@ -1,0 +1,40 @@
+---
+# VitrOn OS 24.04 LTS — Konfigurasi Branding Installer Calamares (Sub-Role 2A)
+# Target direktori di sistem ISO: /etc/calamares/branding/vitron/
+
+componentName: vitron
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1024px,640px
+windowPlacement: center
+
+strings:
+  productName:         "VitrOn OS"
+  shortProductName:    "VitrOn"
+  version:             "24.04 LTS"
+  shortVersion:        "24.04"
+  versionedName:       "VitrOn OS 24.04 LTS"
+  shortVersionedName:  "VitrOn 24.04"
+  bootloaderEntryName: "VitrOn OS"
+  productUrl:          "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v"
+  supportUrl:          "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v/issues"
+  knownIssuesUrl:      "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v/issues"
+  releaseNotesUrl:     "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v"
+
+images:
+  productLogo:         "logo.png"
+  productIcon:         "logo.png"
+  productWelcome:      "logo.png"
+
+slideshow:             "show.qml"
+slideshowAPI:          2
+
+# Palet Deep Ocean (sesuai desain Figma VitrOn Installer)
+style:
+  SidebarBackground:        "#03112B"
+  SidebarText:              "#8EAAD0"
+  SidebarTextCurrent:       "#FFFFFF"
+  SidebarBackgroundCurrent: "#0B4C73"
+
+stylesheet:            "stylesheet.qss"

@@ -1,0 +1,15 @@
+[SddmGreeterTheme]
+Name=VitrOn Deep Ocean
+Description=Cardless Floating Deep Ocean SDDM Login Theme for VitrOn OS 24.04 LTS
+Author=Naufal (VitrOn OS Kelompok 3 — Sub-Role 2A)
+Copyright=2026 VitrOn OS Team
+License=GPLv3
+Type=sddm-theme
+Version=1.0
+Website=https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=vitron-ocean
+Theme-API=2.0

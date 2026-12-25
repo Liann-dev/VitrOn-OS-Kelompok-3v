@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D4A8C"/>
+      <stop offset="100%" stop-color="#03132E"/>
+    </linearGradient>
+    <linearGradient id="g-fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6FCFF"/>
+      <stop offset="55%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0077E6"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7CF5FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1D4E89" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g-bg)" stroke="url(#g-rim)" stroke-width="1.8"/>
+  <rect x="4" y="4" width="56" height="26" rx="13" fill="url(#g-sheen)"/>
+  
+          <rect x="16" y="16" width="8" height="8" rx="2.5" fill="#7CF5FF"/>
+          <rect x="28" y="16" width="8" height="8" rx="2.5" fill="#FFFFFF"/>
+          <rect x="40" y="16" width="8" height="8" rx="2.5" fill="#38BDF8"/>
+          <rect x="16" y="28" width="8" height="8" rx="2.5" fill="#38BDF8"/>
+          <rect x="28" y="28" width="8" height="8" rx="2.5" fill="#00D4FF"/>
+          <rect x="40" y="28" width="8" height="8" rx="2.5" fill="#7CF5FF"/>
+          <rect x="16" y="40" width="8" height="8" rx="2.5" fill="#0088EB"/>
+          <rect x="28" y="40" width="8" height="8" rx="2.5" fill="#38BDF8"/>
+          <rect x="40" y="40" width="8" height="8" rx="2.5" fill="#FFFFFF"/>
+        
+</svg>

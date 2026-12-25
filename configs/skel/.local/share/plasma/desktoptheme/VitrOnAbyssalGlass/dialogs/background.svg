@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="100" viewBox="0 0 160 100">
+  <!-- VitrOn Abyssal Glass v1.1 — Seamless 14px Rounded Deep Ocean (#03112B) Start Menu & Dialog 9-Slice -->
+  <g id="topleft">
+    <path d="M 10,24 C 10,16.268 16.268,10 24,10 L 24,24 Z" fill="#03112B" fill-opacity="0.90"/>
+    <path d="M 10,24 C 10,16.268 16.268,10 24,10 L 24,11 C 16.820,11 11,16.820 11,24 Z" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <g id="top">
+    <rect x="24" y="10" width="32" height="14" fill="#03112B" fill-opacity="0.90"/>
+    <rect x="24" y="10" width="32" height="1" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <g id="topright">
+    <path d="M 56,10 C 63.732,10 70,16.268 70,24 L 56,24 Z" fill="#03112B" fill-opacity="0.90"/>
+    <path d="M 56,10 C 63.732,10 70,16.268 70,24 L 69,24 C 69,16.820 63.180,11 56,11 Z" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <g id="left">
+    <rect x="10" y="24" width="14" height="32" fill="#03112B" fill-opacity="0.90"/>
+    <rect x="10" y="24" width="1" height="32" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <rect id="center" x="24" y="24" width="32" height="32" fill="#03112B" fill-opacity="0.90"/>
+  <g id="right">
+    <rect x="56" y="24" width="14" height="32" fill="#03112B" fill-opacity="0.90"/>
+    <rect x="69" y="24" width="1" height="32" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <g id="bottomleft">
+    <path d="M 24,70 C 16.268,70 10,63.732 10,56 L 24,56 Z" fill="#03112B" fill-opacity="0.90"/>
+    <path d="M 24,70 C 16.268,70 10,63.732 10,56 L 11,56 C 11,63.180 16.820,69 24,69 Z" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <g id="bottom">
+    <rect x="24" y="56" width="32" height="14" fill="#03112B" fill-opacity="0.90"/>
+    <rect x="24" y="69" width="32" height="1" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+  <g id="bottomright">
+    <path d="M 70,56 C 70,63.732 63.732,70 56,70 L 56,56 Z" fill="#03112B" fill-opacity="0.90"/>
+    <path d="M 70,56 C 70,63.732 63.732,70 56,70 L 56,69 C 63.180,69 69,63.180 69,56 Z" fill="#5CEBFF" fill-opacity="0.38"/>
+  </g>
+
+  <path id="mask-topleft" d="M 90,24 C 90,16.268 96.268,10 104,10 L 104,24 Z" fill="#000000"/>
+  <rect id="mask-top" x="104" y="10" width="32" height="14" fill="#000000"/>
+  <path id="mask-topright" d="M 136,10 C 143.732,10 150,16.268 150,24 L 136,24 Z" fill="#000000"/>
+  <rect id="mask-left" x="90" y="24" width="14" height="32" fill="#000000"/>
+  <rect id="mask-center" x="104" y="24" width="32" height="32" fill="#000000"/>
+  <rect id="mask-right" x="136" y="24" width="14" height="32" fill="#000000"/>
+  <path id="mask-bottomleft" d="M 104,70 C 96.268,70 90,63.732 90,56 L 104,56 Z" fill="#000000"/>
+  <rect id="mask-bottom" x="104" y="56" width="32" height="14" fill="#000000"/>
+  <path id="mask-bottomright" d="M 150,56 C 150,63.732 143.732,70 136,70 L 136,56 Z" fill="#000000"/>
+
+  <rect id="hint-stretch-borders" x="10" y="82" width="4" height="4" fill="#4e9a06"/>
+  <rect id="hint-top-margin" x="24" y="82" width="4" height="10" fill="#4e9a06"/>
+  <rect id="hint-bottom-margin" x="34" y="82" width="4" height="10" fill="#4e9a06"/>
+  <rect id="hint-left-margin" x="44" y="82" width="10" height="4" fill="#4e9a06"/>
+  <rect id="hint-right-margin" x="58" y="82" width="10" height="4" fill="#4e9a06"/>
+</svg>

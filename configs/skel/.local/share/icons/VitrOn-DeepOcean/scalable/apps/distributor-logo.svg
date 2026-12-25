@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D3878"/>
+      <stop offset="100%" stop-color="#03112B"/>
+    </linearGradient>
+    <linearGradient id="g-fg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6FCFF"/>
+      <stop offset="55%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#0077E6"/>
+    </linearGradient>
+    <linearGradient id="g-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7CF5FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1D4E89" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#g-bg)" stroke="url(#g-rim)" stroke-width="1.8"/>
+  <rect x="4" y="4" width="56" height="26" rx="13" fill="url(#g-sheen)"/>
+  
+          <path d="M16 18 L24 18 L32 36 L40 18 L48 18 L35 48 L29 48 Z" fill="url(#g-fg)"/>
+          <circle cx="28" cy="28" r="2.2" fill="#03112B"/>
+          <circle cx="36" cy="28" r="2.2" fill="#03112B"/>
+          <path d="M26 28 Q32 34 38 28" stroke="#7CF5FF" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        
+</svg>

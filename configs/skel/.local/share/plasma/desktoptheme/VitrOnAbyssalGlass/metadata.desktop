@@ -1,0 +1,20 @@
+[Desktop Entry]
+Name=VitrOn Abyssal Glass
+Comment=Rounded Deep Ocean (#03112B) Liquid Glass Plasma Style for VitrOn OS 24.04 LTS
+X-KDE-PluginInfo-Author=Naufal (VitrOn OS Kelompok 3 — Sub-Role 2A)
+X-KDE-PluginInfo-Email=
+X-KDE-PluginInfo-Name=VitrOnAbyssalGlass
+X-KDE-PluginInfo-Version=2.2
+X-KDE-PluginInfo-Website=https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v
+X-KDE-PluginInfo-Category=Plasma Theme
+X-KDE-PluginInfo-License=GPLv3
+X-KDE-PluginInfo-EnabledByDefault=true
+
+[Settings]
+FallbackTheme=default
+
+[ContrastEffect]
+enabled=true
+contrast=0.25
+intensity=0.40
+saturation=1.60

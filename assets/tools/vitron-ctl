@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# VitrOn OS Control Center Helper (Brightness, Volume, Wi-Fi, Bluetooth, Media)
+# ==============================================================================
+export DISPLAY="${DISPLAY:-:0}"
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+  export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+fi
+
+get_monitor() {
+  local out
+  out="$(xrandr --listmonitors 2>/dev/null | awk 'NR==2 {print $NF}')"
+  if [ -z "${out}" ]; then
+    out="$(xrandr --query 2>/dev/null | awk '/ connected/ {print $1; exit}')"
+  fi
+  echo "${out}"
+}
+
+case "${1:-}" in
+  status)
+    WIFI=1
+    if command -v nmcli >/dev/null 2>&1; then
+      [ "$(nmcli radio wifi 2>/dev/null || echo enabled)" = "disabled" ] && WIFI=0
+    fi
+    BT=0
+    if command -v bluetoothctl >/dev/null 2>&1; then
+      bluetoothctl show 2>/dev/null | grep -q "Powered: yes" && BT=1
+    fi
+    BR=100
+    CUR_BR="$(xrandr --verbose 2>/dev/null | awk '/Brightness:/ {printf "%d", $2 * 100; exit}')"
+    [ -n "${CUR_BR}" ] && BR="${CUR_BR}"
+    VOL=70
+    if command -v pactl >/dev/null 2>&1; then
+      CUR_V="$(pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep -oE '[0-9]+%' | head -n1 | tr -d '%')"
+      [ -n "${CUR_V}" ] && VOL="${CUR_V}"
+    elif command -v wpctl >/dev/null 2>&1; then
+      CUR_V="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf "%d", $2 * 100}')"
+      [ -n "${CUR_V}" ] && VOL="${CUR_V}"
+    fi
+    echo "${WIFI}|${BT}|${BR}|${VOL}"
+    ;;
+
+  brightness)
+    VAL="${2:-100}"
+    [ "${VAL}" -lt 20 ] && VAL=20
+    [ "${VAL}" -gt 100 ] && VAL=100
+    BR="$(awk "BEGIN { printf \"%.2f\", ${VAL}/100 }")"
+    OUT="$(get_monitor)"
+    if [ -n "${OUT}" ]; then
+      xrandr --output "${OUT}" --brightness "${BR}" 2>/dev/null || true
+    fi
+    ;;
+
+  volume)
+    VAL="${2:-70}"
+    [ "${VAL}" -lt 0 ] && VAL=0
+    [ "${VAL}" -gt 100 ] && VAL=100
+    if command -v pactl >/dev/null 2>&1; then
+      pactl set-sink-mute @DEFAULT_SINK@ 0 2>/dev/null || true
+      pactl set-sink-volume @DEFAULT_SINK@ "${VAL}%" 2>/dev/null || true
+    elif command -v wpctl >/dev/null 2>&1; then
+      wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null || true
+      wpctl set-volume @DEFAULT_AUDIO_SINK@ "${VAL}%" 2>/dev/null || true
+    elif command -v amixer >/dev/null 2>&1; then
+      amixer -D pulse sset Master "${VAL}%" unmute >/dev/null 2>&1 || true
+    fi
+    ;;
+
+  wifi)
+    STATE="${2:-on}"
+    if command -v nmcli >/dev/null 2>&1; then
+      nmcli radio wifi "${STATE}" 2>/dev/null || true
+    fi
+    ;;
+
+  bluetooth)
+    STATE="${2:-off}"
+    if command -v bluetoothctl >/dev/null 2>&1; then
+      bluetoothctl power "${STATE}" 2>/dev/null || true
+    fi
+    ;;
+
+  focus)
+    STATE="${2:-off}"
+    QDBUS_BIN="$(command -v qdbus || command -v qdbus-qt5 || true)"
+    if [ -n "${QDBUS_BIN}" ]; then
+      if [ "${STATE}" = "on" ]; then
+        "${QDBUS_BIN}" org.freedesktop.Notifications /org/freedesktop/Notifications org.freedesktop.Notifications.Inhibit "VitrOn Control Center" "Focus Mode" >/dev/null 2>&1 || true
+      fi
+    fi
+    ;;
+
+  overview)
+    QDBUS_BIN="$(command -v qdbus || command -v qdbus-qt5 || true)"
+    if [ -n "${QDBUS_BIN}" ]; then
+      "${QDBUS_BIN}" org.kde.kglobalaccel /component/kwin invokeShortcut Overview >/dev/null 2>&1 || true
+    fi
+    ;;
+
+  media)
+    ACT="${2:-play-pause}"
+    if command -v playerctl >/dev/null 2>&1; then
+      playerctl "${ACT}" 2>/dev/null || true
+    else
+      QDBUS_BIN="$(command -v qdbus || command -v qdbus-qt5 || true)"
+      if [ -n "${QDBUS_BIN}" ]; then
+        PLAYER="$("${QDBUS_BIN}" | grep -m1 'org.mpris.MediaPlayer2.' | tr -d ' ' || true)"
+        if [ -n "${PLAYER}" ]; then
+          case "${ACT}" in
+            play-pause) "${QDBUS_BIN}" "${PLAYER}" /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause >/dev/null 2>&1 || true ;;
+            next)       "${QDBUS_BIN}" "${PLAYER}" /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next >/dev/null 2>&1 || true ;;
+            previous)   "${QDBUS_BIN}" "${PLAYER}" /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous >/dev/null 2>&1 || true ;;
+          esac
+        fi
+      fi
+    fi
+    ;;
+esac

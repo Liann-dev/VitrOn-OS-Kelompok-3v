@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Minimal Transparent-Background Launchpad Outline Icon (Clean Simple Stroke) -->
+  <rect x="13" y="13" width="16" height="16" rx="4.5" stroke="#E8F6FF" stroke-width="3.2"/>
+  <rect x="35" y="13" width="16" height="16" rx="4.5" stroke="#E8F6FF" stroke-width="3.2"/>
+  <rect x="13" y="35" width="38" height="16" rx="4.5" stroke="#7CF5FF" stroke-width="3.2"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg width="512" height="512" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>VitrOn OS Logo — Monochrome Dark (Docs / Light Background)</title>
+  <g id="VitrOn-Logo-Mono-Dark">
+    <path id="V-Body" d="M 7 18 L 37 18 Q 43 18, 45 31 C 41 39, 41 51, 47 58 L 42 65 C 46 70, 51 69, 54 65 L 60 80 L 66 65 C 69 69, 74 70, 78 65 L 73 58 C 79 51, 79 39, 75 31 Q 77 18, 83 18 L 113 18 Q 102.08 37.76, 88.73 62.39 L 79 66.2 L 84.03 71.06 Q 73.7 90.16, 62 112 L 58 112 Q 41.2 80.64, 27.22 54.92 L 34.5 49.2 L 21.36 44.16 Q 13.72 30.16, 7 18 Z" fill="#0F172A"/>
+    <path id="Eye-Left" d="M 45.8,46.0 Q 51.4,50.8 56.4,47.8 C 56.0,53.8 46.2,53.2 45.8,46.0 Z" fill="#0F172A"/>
+    <path id="Eye-Right" d="M 74.2,46.0 Q 68.6,50.8 63.6,47.8 C 64.0,53.8 73.8,53.2 74.2,46.0 Z" fill="#0F172A"/>
+  </g>
+</svg>

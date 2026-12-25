@@ -1,0 +1,218 @@
+/* ============================================================================
+ * VitrOn OS 24.04 LTS — Calamares Installer Stylesheet (Deep Ocean — Figma Match)
+ * Target: /etc/calamares/branding/vitron/stylesheet.qss (Sub-Role 2A -> 1A)
+ * ============================================================================ */
+
+QWidget {
+    background-color: #051532;
+    color: #EEF6FF;
+    font-family: "Inter", "Noto Sans", sans-serif;
+    font-size: 10pt;
+}
+
+#mainApp {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #061A3E, stop:0.55 #051532, stop:1 #03112B);
+}
+
+/* Sidebar Deep Ocean (#03112B) + pemisah cyan halus */
+#sidebarApp {
+    background-color: #03112B;
+    border-right: 1px solid #163A6E;
+    min-width: 210px;
+}
+
+#sidebarMenuApp {
+    background-color: #03112B;
+    padding: 8px 12px;
+    border: none;
+}
+
+#logoApp {
+    background-color: transparent;
+    margin-top: 24px;
+    margin-bottom: 18px;
+}
+
+#debugButton {
+    background-color: transparent;
+    color: #6B8AB3;
+    border: 1px solid #143360;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 8.5pt;
+}
+
+#debugButton:hover {
+    color: #7CF5FF;
+    border-color: #00A8FF;
+}
+
+/* Footer / Navigation Area */
+#mainButtonBar, #view-button-bar {
+    background-color: #03112B;
+    border-top: 1px solid #122F5C;
+}
+
+/* Tombol Sekunder (Back / Cancel) — Dark Navy Outline Pill */
+QPushButton {
+    background-color: #041430;
+    color: #CFE2F8;
+    border: 1px solid #1D4E89;
+    border-radius: 10px;
+    padding: 8px 22px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: #0B254D;
+    border: 1px solid #00D4FF;
+    color: #FFFFFF;
+}
+
+QPushButton:pressed {
+    background-color: #0D356B;
+    border: 1px solid #7CF5FF;
+}
+
+/* Tombol Utama (Next / Install / Restart) — Electric Cyan Pill */
+QPushButton:default, #view-button-next {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #00A8FF, stop:1 #00D4FF);
+    border: 1px solid #7CF5FF;
+    border-radius: 10px;
+    color: #021024;
+    font-weight: 700;
+    padding: 8px 26px;
+}
+
+QPushButton:default:hover, #view-button-next:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #26BCFF, stop:1 #5CEBFF);
+    border: 1px solid #B5F7FF;
+    color: #01091E;
+}
+
+QPushButton:disabled {
+    background-color: #041227;
+    border: 1px solid #0E274D;
+    color: #4D6A8F;
+}
+
+/* Input Teks, Dropdown Language, & List */
+QLineEdit, QComboBox, QSpinBox, QTextEdit, QPlainTextEdit, QListView, QTreeView {
+    background-color: #03112B;
+    color: #EEF6FF;
+    border: 1px solid #1E467A;
+    border-radius: 10px;
+    padding: 8px 14px;
+    selection-background-color: #0B4C73;
+    selection-color: #FFFFFF;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QListView:focus, QTreeView:focus {
+    border: 1px solid #00D4FF;
+    background-color: #041636;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 28px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #03112B;
+    border: 1px solid #1E549F;
+    border-radius: 8px;
+    padding: 4px;
+    selection-background-color: #0B4C73;
+    selection-color: #7CF5FF;
+    color: #EEF6FF;
+    outline: none;
+}
+
+QGroupBox {
+    background-color: #041430;
+    border: 1px solid #1A4278;
+    border-radius: 14px;
+    margin-top: 12px;
+    padding: 14px;
+    font-weight: 600;
+    color: #7CF5FF;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 14px;
+    padding: 0 6px;
+}
+
+/* Dialog / Modal Popups (Release Notes, Confirm, Quit) */
+QDialog, QMessageBox {
+    background-color: #051532;
+    border: 1px solid #1D4E89;
+    border-radius: 14px;
+}
+
+QLabel {
+    background-color: transparent;
+    color: #DCEBFF;
+}
+
+/* Progress Bar Instalasi (Deep Ocean Cyan Glow) */
+QProgressBar {
+    background-color: #03112B;
+    border: 1px solid #12376B;
+    border-radius: 6px;
+    height: 12px;
+    text-align: center;
+    color: #EEF6FF;
+    font-weight: 600;
+}
+
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #0066E0, stop:0.55 #00B8FF, stop:1 #7CF5FF);
+    border-radius: 5px;
+}
+
+/* Radio & Checkbox */
+QRadioButton, QCheckBox {
+    background-color: transparent;
+    color: #DCEBFF;
+    spacing: 8px;
+}
+
+QRadioButton::indicator, QCheckBox::indicator {
+    width: 17px;
+    height: 17px;
+    border-radius: 5px;
+    border: 1px solid #2A5B9A;
+    background-color: #03112B;
+}
+
+QRadioButton::indicator {
+    border-radius: 9px;
+}
+
+QRadioButton::indicator:checked, QCheckBox::indicator:checked {
+    background-color: #00B8FF;
+    border: 1px solid #7CF5FF;
+}
+
+/* Scrollbar Minimal */
+QScrollBar:vertical {
+    background: transparent;
+    width: 8px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: #17498C;
+    border-radius: 4px;
+    min-height: 26px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: #00C4FF;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}

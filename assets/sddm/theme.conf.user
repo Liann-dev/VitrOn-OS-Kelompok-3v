@@ -1,0 +1,10 @@
+# VitrOn OS — Breeze SDDM Login Screen Override (Navy Deep Ocean Blue)
+# Lokasi target di sistem OS / VM: /usr/share/sddm/themes/breeze/theme.conf.user
+[General]
+type=image
+background=/usr/share/wallpapers/VitrOn/vitron-abyssal-clean.png
+color=#01091E
+needsFullScreen=false
+showlogo=shown
+logo=/usr/share/icons/vitron/vitron-logo.png
+fontSize=10

@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "VitrOn OS Team (Sub-Role 2A)"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "VitrOn System Menu for Top Bar",
+        "Icon": "/usr/share/icons/vitron/vitron-launcher-mono-white.png",
+        "Id": "org.vitron.systemmenu",
+        "Name": "VitrOn System Menu",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "declarativeappletscript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
