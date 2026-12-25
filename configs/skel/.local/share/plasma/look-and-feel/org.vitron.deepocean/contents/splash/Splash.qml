@@ -1,9 +1,9 @@
 // =============================================================================
-// VitrOn OS 24.04 LTS — Custom Post-Login Splash Screen (org.vitron.deepocean)
+// VitrOn OS 26.04 LTS — Custom Post-Login Splash Screen (org.vitron.deepocean)
 // Replaces KDE Plasma Breeze gear splash 100%!
 // Pure QtQuick 2.15 (zero KDE/Plasma logos, seamless bg.png handoff from SDDM!)
 // =============================================================================
-import QtQuick 2.15
+import QtQuick
 
 Rectangle {
     id: root

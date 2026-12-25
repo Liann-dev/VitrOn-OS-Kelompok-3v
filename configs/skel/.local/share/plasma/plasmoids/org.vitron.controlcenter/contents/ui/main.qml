@@ -1,9 +1,11 @@
-import QtQuick 2.15
-import QtQuick.Layouts 1.15
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasma5support as Plasma5Support
+import org.kde.kirigami as Kirigami
 
-Item {
+PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground
 
@@ -13,11 +15,11 @@ Item {
     property int brightnessVal: 100
     property int volumeVal: 70
 
-    PlasmaCore.DataSource {
+    Plasma5Support.DataSource {
         id: exec
         engine: "executable"
         connectedSources: []
-        onNewData: {
+        onNewData: function(sourceName, data) {
             var out = (data && data["stdout"]) ? String(data["stdout"]).trim() : ""
             if (sourceName === "vitron-ctl status" && out.length > 0) {
                 var parts = out.split("|")
@@ -40,7 +42,7 @@ Item {
             connectSource(cmd)
         }
         function runAndClose(cmd) {
-            plasmoid.expanded = false
+            root.expanded = false
             connectSource(cmd)
         }
     }
@@ -60,15 +62,15 @@ Item {
     }
 
     // Compact Top-Bar Icon (2-toggle pill)
-    Plasmoid.compactRepresentation: MouseArea {
+    compactRepresentation: MouseArea {
         implicitWidth: 30
         implicitHeight: 24
         hoverEnabled: true
         onClicked: {
-            if (!plasmoid.expanded) {
+            if (!root.expanded) {
                 exec.run("vitron-ctl status")
             }
-            plasmoid.expanded = !plasmoid.expanded
+            root.expanded = !root.expanded
         }
 
         Rectangle {
@@ -76,7 +78,7 @@ Item {
             width: 26
             height: 20
             radius: 6
-            color: parent.containsMouse || plasmoid.expanded ? "#337CF5FF" : "transparent"
+            color: parent.containsMouse || root.expanded ? "#337CF5FF" : "transparent"
 
             Column {
                 anchors.centerIn: parent
@@ -104,7 +106,7 @@ Item {
     }
 
     // Full Popup Representation (VitrOn Deep Ocean Control Center)
-    Plasmoid.fullRepresentation: Rectangle {
+    fullRepresentation: Rectangle {
         Layout.minimumWidth: 336
         Layout.minimumHeight: 406
         Layout.preferredWidth: 336
@@ -152,7 +154,7 @@ Item {
                                 radius: 17
                                 color: root.wifiOn ? "#00A8FF" : "#163461"
 
-                                PlasmaCore.IconItem {
+                                Kirigami.Icon {
                                     anchors.centerIn: parent
                                     width: 18
                                     height: 18
@@ -188,7 +190,7 @@ Item {
                                 radius: 17
                                 color: root.btOn ? "#00A8FF" : "#163461"
 
-                                PlasmaCore.IconItem {
+                                Kirigami.Icon {
                                     anchors.centerIn: parent
                                     width: 18
                                     height: 18
@@ -240,7 +242,7 @@ Item {
                                 Layout.preferredHeight: 32
                                 radius: 16
                                 color: root.focusOn ? "#00A8FF" : "#163461"
-                                PlasmaCore.IconItem {
+                                Kirigami.Icon {
                                     anchors.centerIn: parent
                                     width: 16
                                     height: 16
@@ -283,7 +285,7 @@ Item {
                             Column {
                                 anchors.centerIn: parent
                                 spacing: 4
-                                PlasmaCore.IconItem {
+                                Kirigami.Icon {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: 20
                                     height: 20
@@ -317,7 +319,7 @@ Item {
                             Column {
                                 anchors.centerIn: parent
                                 spacing: 4
-                                PlasmaCore.IconItem {
+                                Kirigami.Icon {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     width: 20
                                     height: 20
@@ -336,7 +338,7 @@ Item {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: exec.runAndClose("kcmshell5 kcm_kscreen")
+                                onClicked: exec.runAndClose("kcmshell6 kcm_kscreen")
                             }
                         }
                     }
@@ -393,7 +395,7 @@ Item {
                             }
                         }
 
-                        PlasmaCore.IconItem {
+                        Kirigami.Icon {
                             x: 5
                             anchors.verticalCenter: parent.verticalCenter
                             width: 14
@@ -467,7 +469,7 @@ Item {
                             }
                         }
 
-                        PlasmaCore.IconItem {
+                        Kirigami.Icon {
                             x: 5
                             anchors.verticalCenter: parent.verticalCenter
                             width: 14
@@ -513,7 +515,7 @@ Item {
                             GradientStop { position: 0.0; color: "#00D4FF" }
                             GradientStop { position: 1.0; color: "#03112B" }
                         }
-                        PlasmaCore.IconItem {
+                        Kirigami.Icon {
                             anchors.centerIn: parent
                             width: 22
                             height: 22
@@ -533,7 +535,7 @@ Item {
                         Layout.preferredHeight: 30
                         radius: 8
                         color: playMa.containsMouse ? "#337CF5FF" : "transparent"
-                        PlasmaCore.IconItem {
+                        Kirigami.Icon {
                             anchors.centerIn: parent
                             width: 18
                             height: 18
@@ -553,7 +555,7 @@ Item {
                         Layout.preferredHeight: 30
                         radius: 8
                         color: nextMa.containsMouse ? "#337CF5FF" : "transparent"
-                        PlasmaCore.IconItem {
+                        Kirigami.Icon {
                             anchors.centerIn: parent
                             width: 18
                             height: 18

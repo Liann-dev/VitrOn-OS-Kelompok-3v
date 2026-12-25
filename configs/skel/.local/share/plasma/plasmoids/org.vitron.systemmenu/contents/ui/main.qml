@@ -1,33 +1,36 @@
-import QtQuick 2.15
-import QtQuick.Layouts 1.15
-import org.kde.plasma.plasmoid 2.0
-import org.kde.plasma.core 2.0 as PlasmaCore
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.plasma5support as Plasma5Support
 
-Item {
+PlasmoidItem {
     id: root
     Plasmoid.backgroundHints: PlasmaCore.Types.DefaultBackground
 
-    PlasmaCore.DataSource {
+    Plasma5Support.DataSource {
         id: exec
         engine: "executable"
         connectedSources: []
-        onNewData: disconnectSource(sourceName)
+        onNewData: function(sourceName, data) {
+            disconnectSource(sourceName)
+        }
         function run(cmd) {
-            plasmoid.expanded = false
+            root.expanded = false
             connectSource(cmd)
         }
     }
 
-    Plasmoid.compactRepresentation: MouseArea {
+    compactRepresentation: MouseArea {
         implicitWidth: 32
         implicitHeight: 24
         hoverEnabled: true
-        onClicked: plasmoid.expanded = !plasmoid.expanded
+        onClicked: root.expanded = !root.expanded
 
         Rectangle {
             anchors.centerIn: parent
             width: 28; height: 22; radius: 6
-            color: parent.containsMouse || plasmoid.expanded ? "#337CF5FF" : "transparent"
+            color: parent.containsMouse || root.expanded ? "#337CF5FF" : "transparent"
             Image {
                 anchors.centerIn: parent
                 width: 18; height: 18
@@ -38,7 +41,7 @@ Item {
         }
     }
 
-    Plasmoid.fullRepresentation: Rectangle {
+    fullRepresentation: Rectangle {
         Layout.minimumWidth: 240
         Layout.minimumHeight: 278
         Layout.preferredWidth: 240
@@ -57,17 +60,17 @@ Item {
 
             Repeater {
                 model: [
-                    { label: "About VitrOn OS",    cmd: "kcmshell5 kcm_about-distro" },
+                    { label: "About VitrOn OS",    cmd: "kcmshell6 kcm_about-distro" },
                     { sep: true },
                     { label: "System Settings...", cmd: "systemsettings" },
                     { label: "App Store...",       cmd: "plasma-discover" },
                     { sep: true },
                     { label: "Sleep",              cmd: "systemctl suspend" },
-                    { label: "Restart...",         cmd: "qdbus org.kde.ksmserver /KSMServer logout 0 1 0" },
-                    { label: "Shut Down...",       cmd: "qdbus org.kde.ksmserver /KSMServer logout 0 2 0" },
+                    { label: "Restart...",         cmd: "sh -c 'qdbus6 org.kde.Shutdown /Shutdown logoutAndReboot 2>/dev/null || systemctl reboot'" },
+                    { label: "Shut Down...",       cmd: "sh -c 'qdbus6 org.kde.Shutdown /Shutdown logoutAndShutdown 2>/dev/null || systemctl poweroff'" },
                     { sep: true },
                     { label: "Lock Screen",        cmd: "loginctl lock-session" },
-                    { label: "Log Out...",         cmd: "qdbus org.kde.ksmserver /KSMServer logout 0 0 0" }
+                    { label: "Log Out...",         cmd: "sh -c 'qdbus6 org.kde.Shutdown /Shutdown logout 2>/dev/null || loginctl terminate-session \"$XDG_SESSION_ID\"'" }
                 ]
 
                 delegate: Item {

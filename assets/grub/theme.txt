@@ -1,4 +1,4 @@
-# VitrOn OS 24.04 LTS — GRUB2 Bootloader Theme (Sub-Role 2A)
+# VitrOn OS 26.04 LTS — GRUB2 Bootloader Theme (Sub-Role 2A)
 # Target direktori di sistem ISO: /boot/grub/themes/vitron/
 
 title-text: ""

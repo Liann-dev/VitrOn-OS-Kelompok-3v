@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Theme",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Naufal (VitrOn OS Kelompok 3 \u2014 Sub-Role 2A)"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Rounded Deep Ocean (#03112B) Liquid Glass Plasma Style for VitrOn OS 26.04 LTS",
+        "Id": "VitrOnAbyssalGlass",
+        "License": "GPLv3",
+        "Name": "VitrOn Abyssal Glass",
+        "Version": "2.2",
+        "Website": "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v"
+    }
+}

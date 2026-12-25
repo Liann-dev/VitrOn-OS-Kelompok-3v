@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# VitrOn OS 24.04 LTS — Skrip Penerapan Konfigurasi & Branding Sistem Lengkap
+# VitrOn OS 26.04 LTS — Skrip Penerapan Konfigurasi & Branding Sistem Lengkap
 # Penggunaan: ./02-apply-branding.sh /path/to/vitron-repo
 # Jalankan di dalam terminal chroot Cubic sebagai root.
 # ==============================================================================
@@ -13,10 +13,10 @@ echo "[VitrOn] Menggunakan direktori repo: ${REPO_DIR}"
 # 1. Identitas OS (/etc/os-release & /etc/lsb-release)
 echo "[VitrOn 1/10] Mengatur identitas VitrOn OS..."
 cat << 'EOF' > /etc/os-release
-PRETTY_NAME="VitrOn OS 24.04 LTS"
+PRETTY_NAME="VitrOn OS 26.04 LTS"
 NAME="VitrOn OS"
-VERSION_ID="24.04"
-VERSION="24.04 LTS (Deep Ocean)"
+VERSION_ID="26.04"
+VERSION="26.04 LTS (Deep Ocean)"
 VERSION_CODENAME=noble
 ID=vitron
 ID_LIKE=ubuntu
@@ -27,9 +27,9 @@ EOF
 
 cat << 'EOF' > /etc/lsb-release
 DISTRIB_ID=VitrOnOS
-DISTRIB_RELEASE=24.04
+DISTRIB_RELEASE=26.04
 DISTRIB_CODENAME=noble
-DISTRIB_DESCRIPTION="VitrOn OS 24.04 LTS"
+DISTRIB_DESCRIPTION="VitrOn OS 26.04 LTS"
 EOF
 
 # 2. Konfigurasi sysctl, limits.d, & udev (Sub-Role 1B & 1C)
@@ -43,8 +43,8 @@ cp -v "${REPO_DIR}"/configs/udev/*.rules /etc/udev/rules.d/ 2>/dev/null || true
 echo "[VitrOn 3/10] Memasang paket pendukung UI (feh, Kvantum, Launchpad, Inter, Papirus)..."
 export DEBIAN_FRONTEND=noninteractive
 apt-get install -y --no-install-recommends \
-  feh x11-xserver-utils plasma-widgets-addons qt5-style-kvantum qt5-style-kvantum-themes \
-  papirus-icon-theme fonts-inter plymouth plymouth-themes git 2>/dev/null || true
+  feh x11-xserver-utils plasma-widgets-addons qt5-style-kvantum qt-style-kvantum-themes \
+  papirus-icon-theme fonts-inter plymouth plymouth-themes git
 
 # 4. Wallpaper, Ikon VitrOn, & Utilitas Sistem (vitron-fetch & vitron-ctl)
 echo "[VitrOn 4/10] Menyalin wallpaper, ikon VitrOn, & utilitas sistem..."
@@ -157,7 +157,7 @@ if [ -d "${REPO_DIR}/assets/grub" ] && [ -f "${REPO_DIR}/assets/grub/theme.txt" 
   cp -vf "${REPO_DIR}/assets/grub/background.png" /boot/grub/themes/vitron/
   cp -vf "${REPO_DIR}/assets/grub/theme.txt" /boot/grub/themes/vitron/
   cat << 'EOF' > /etc/default/grub.d/99-vitron-theme.cfg
-GRUB_DISTRIBUTOR="VitrOn OS 24.04 LTS"
+GRUB_DISTRIBUTOR="VitrOn OS 26.04 LTS"
 GRUB_TIMEOUT_STYLE=menu
 GRUB_TIMEOUT=5
 GRUB_GFXMODE=1920x1080,auto
@@ -172,6 +172,9 @@ if [ -d "${REPO_DIR}/assets/calamares" ] && [ -f "${REPO_DIR}/assets/calamares/b
   mkdir -p /etc/calamares/branding/vitron
   cp -rv "${REPO_DIR}/assets/calamares/." /etc/calamares/branding/vitron/
   chmod -R a+rX /etc/calamares/branding/vitron
+  if [ -f /etc/calamares/settings.conf ]; then
+    sed -i 's/^branding:[[:space:]].*/branding: vitron/' /etc/calamares/settings.conf
+  fi
 fi
 
 # 10. Tema Plymouth Boot Splash v5 + retain-splash (Sub-Role 1C & 2A)

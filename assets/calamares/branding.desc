@@ -1,5 +1,5 @@
 ---
-# VitrOn OS 24.04 LTS — Konfigurasi Branding Installer Calamares (Sub-Role 2A)
+# VitrOn OS 26.04 LTS — Konfigurasi Branding Installer Calamares (Sub-Role 2A)
 # Target direktori di sistem ISO: /etc/calamares/branding/vitron/
 
 componentName: vitron
@@ -12,10 +12,10 @@ windowPlacement: center
 strings:
   productName:         "VitrOn OS"
   shortProductName:    "VitrOn"
-  version:             "24.04 LTS"
-  shortVersion:        "24.04"
-  versionedName:       "VitrOn OS 24.04 LTS"
-  shortVersionedName:  "VitrOn 24.04"
+  version:             "26.04 LTS"
+  shortVersion:        "26.04"
+  versionedName:       "VitrOn OS 26.04 LTS"
+  shortVersionedName:  "VitrOn 26.04"
   bootloaderEntryName: "VitrOn OS"
   productUrl:          "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v"
   supportUrl:          "https://github.com/Liann-dev/VitrOn-OS-Kelompok-3v/issues"
